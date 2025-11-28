@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function playRound(human, computer) {
+            if (human === computer) return "Draw";
+            const rules = {
+                rock: "scissors",
+                papers: "rock",
+                scissors: "paper",
+            };
+            return rules[human] === computer ? "Win" : "Lose";
+        }
+        function getHumanChoice(){
+            let answer = prompt("Rock, Papers, Scissors: ");
+            answer = answer.toLowerCase();
+            return answer;
+        }
+
+        function getComputerChoice(){
+            const choices = ["rock", "papers", "scissors"];
+            const randomChoice = choices[Math.floor(Math.random() * choices.length)];
+            return randomChoice
+        }
+        function playGame(){
+            for(let i = 0; i < 5; i++){
+            const humanSelection = getHumanChoice();
+            const computerSelection = getComputerChoice();
+            console.log(playRound(humanSelection, computerSelection));
+            }
+        }
+    
+        playGame();
+
+    </script>
+</body>
+
+</html>
