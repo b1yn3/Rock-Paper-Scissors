@@ -4,40 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Document</title>
 </head>
 
 <body>
+    <button class="btn-rock">Rock</button>
+    <button class="btn-paper">Paper</button>
+    <button class="btn-scissors">Scissors</button>
+    <p class="u-score">Score: </p>
+    <p class="c-score">Score: </p>
+    <p class="res"></p>
     <script>
         function playRound(human, computer) {
             if (human === computer) return "Draw";
             const rules = {
                 rock: "scissors",
-                papers: "rock",
+                paper: "rock",
                 scissors: "paper",
             };
             return rules[human] === computer ? "Win" : "Lose";
         }
-        function getHumanChoice(){
-            let answer = prompt("Rock, Papers, Scissors: ");
-            answer = answer.toLowerCase();
-            return answer;
+
+        function updateScore(result){
+            if (userScore >= 5 || computerScore >= 5) {
+                userScore = 0;
+                computerScore =0;
+            } // reset score if its more than 5.
+
+            outcome.textContent = `${result}`;
+            if (result === "Draw") return;
+
+            if (result === "Win"){
+                userScore++;
+            } else{
+                computerScore++;
+            }
+            u_score.textContent = `Score: ${userScore}`;
+            c_score.textContent = `Score: ${computerScore}`;
+
+            if (userScore === 5){
+                outcome.textContent = `You Win!`;
+            } else if (computerScore === 5){
+                outcome.textContent = "You Lose!";
+            }
+            
         }
 
         function getComputerChoice(){
-            const choices = ["rock", "papers", "scissors"];
+            const choices = ["rock", "paper", "scissors"];
             const randomChoice = choices[Math.floor(Math.random() * choices.length)];
             return randomChoice
         }
-        function playGame(){
-            for(let i = 0; i < 5; i++){
-            const humanSelection = getHumanChoice();
-            const computerSelection = getComputerChoice();
-            console.log(playRound(humanSelection, computerSelection));
-            }
-        }
     
-        playGame();
+        const rock = document.querySelector('.btn-rock');
+        const paper = document.querySelector('.btn-paper');
+        const scissors = document.querySelector('.btn-scissors');
+        let userScore = 0;
+        let computerScore =0;
+        const u_score = document.querySelector('.u-score');
+        const c_score = document.querySelector('.c-score');
+        const outcome = document.querySelector('.res');
+
+
+        rock.addEventListener('click', () =>{
+            const humanChoice = "rock";
+            const computerChoice = getComputerChoice();
+            const result = playRound(humanChoice, computerChoice);
+            updateScore(result);
+            
+        })
+
+        paper.addEventListener('click', () =>{
+            const humanChoice = "paper";
+            const computerChoice = getComputerChoice();
+            const result = playRound(humanChoice, computerChoice);
+            updateScore(result);
+        })
+
+        scissors.addEventListener('click', () =>{
+            const humanChoice = "scissors";
+            const computerChoice = getComputerChoice();
+            const result = playRound(humanChoice, computerChoice);
+            updateScore(result);
+        })
 
     </script>
 </body>
