@@ -1,1 +1,45 @@
-/* TO BE ADDED SOON! */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header * {
+    margin: 20px;
+}
+
+button {
+    padding: 8px;
+    border: 1px black solid;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.scores{
+    display: flex;
+    justify-content: space-around;
+    margin: 10px;
+}
+
+#resultTxt {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+main {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+img {
+    width: 400px;
+}
